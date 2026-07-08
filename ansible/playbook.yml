@@ -1,0 +1,35 @@
+---
+- name: Installation de Docker sur le serveur applicatif
+  hosts: app_server
+  become: yes
+  tasks:
+    - name: Mise a jour des paquets
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Installation des prerequis
+      apt:
+        name:
+          - apt-transport-https
+          - ca-certificates
+          - curl
+          - software-properties-common
+        state: present
+
+    - name: Installation de Docker
+      apt:
+        name: docker.io
+        state: present
+
+    - name: Demarrage de Docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Ajout de l'utilisateur ubuntu au groupe docker
+      user:
+        name: ubuntu
+        groups: docker
+        append: yes

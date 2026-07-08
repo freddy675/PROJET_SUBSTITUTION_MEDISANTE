@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL (Données de santé sécurisées)
+  db:
+    image: postgres:15
+    container_name: medisante-db
+    restart: always
+    environment:
+      POSTGRES_USER: admin_sante
+      POSTGRES_PASSWORD: PasswordSanteSecurise2026!
+      POSTGRES_DB: dossiers_patients
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - medisante-net
+
+  # Application Web (Interface pour le personnel de soins)
+  app:
+    image: nginxdemos/hello
+    container_name: medisante-web
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    networks:
+      - medisante-net
+
+networks:
+  medisante-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
